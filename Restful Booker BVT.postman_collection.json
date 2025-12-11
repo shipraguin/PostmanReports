@@ -1,10 +1,10 @@
 {
 	"info": {
-		"_postman_id": "7c6d9e85-6828-48bb-b3bb-8a1b16b95154",
+		"_postman_id": "869ce636-7545-4fb3-b59b-f4ed07e5eed1",
 		"name": "Restful Booker BVT",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "12219590",
-		"_collection_link": "https://platform-postman-9649.postman.co/workspace/TAU-Workspace~90dbb008-3b8e-4265-951e-c680aed1e28d/collection/12219590-7c6d9e85-6828-48bb-b3bb-8a1b16b95154?action=share&source=collection_link&creator=12219590"
+		"_collection_link": "https://platform-postman-9649.postman.co/workspace/TAU-Workspace~90dbb008-3b8e-4265-951e-c680aed1e28d/collection/12219590-869ce636-7545-4fb3-b59b-f4ed07e5eed1?action=share&source=collection_link&creator=12219590"
 	},
 	"item": [
 		{
@@ -26,24 +26,9 @@
 									"    // https://www.chaijs.com/api/bdd",
 									"    pm.expect(jsonData).to.not.have.lengthOf(0);",
 									"});",
-									"",
-									"postman.setNextRequest(\"Ping\");",
 									""
 								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
+								"type": "text/javascript"
 							}
 						}
 					],
@@ -1144,14 +1129,9 @@
 						"exec": [
 							"pm.test(\"Ping is successful\", function () {",
 							"    pm.response.to.be.success;",
-							"});",
-							"",
-							"postman.setNextRequest(null);",
-							""
+							"});"
 						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
+						"type": "text/javascript"
 					}
 				}
 			],
@@ -1186,9 +1166,7 @@
 							"    pm.expect(jsonData).to.have.property(\"token\");",
 							"});"
 						],
-						"type": "text/javascript",
-						"packages": {},
-						"requests": {}
+						"type": "text/javascript"
 					}
 				}
 			],
@@ -1198,11 +1176,6 @@
 					{
 						"key": "Content-Type",
 						"value": "application/json"
-					},
-					{
-						"key": "x-mock-response-name",
-						"value": "Auth Token Missing",
-						"type": "text"
 					}
 				],
 				"body": {
@@ -1219,97 +1192,7 @@
 					]
 				}
 			},
-			"response": [
-				{
-					"name": "Auth",
-					"originalRequest": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"username\" : \"admin\",\n    \"password\" : \"password123\"\n}"
-						},
-						"url": {
-							"raw": "{{rb_url}}/auth",
-							"host": [
-								"{{rb_url}}"
-							],
-							"path": [
-								"auth"
-							]
-						}
-					},
-					"status": "Bad Request",
-					"code": 400,
-					"_postman_previewlanguage": "json",
-					"header": [
-						{
-							"key": "Content-Type",
-							"value": "application/json",
-							"name": "Content-Type",
-							"description": "",
-							"type": "text"
-						}
-					],
-					"cookie": [
-						{
-							"expires": "Invalid Date",
-							"domain": "",
-							"path": ""
-						}
-					],
-					"body": "{\r\n    \"token\": \"5f74ada555d3936\"\r\n}"
-				},
-				{
-					"name": "Auth Token Missing",
-					"originalRequest": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"username\" : \"admin\",\n    \"password\" : \"password123\"\n}"
-						},
-						"url": {
-							"raw": "{{rb_url}}/auth",
-							"host": [
-								"{{rb_url}}"
-							],
-							"path": [
-								"auth"
-							]
-						}
-					},
-					"status": "Bad Request",
-					"code": 400,
-					"_postman_previewlanguage": "json",
-					"header": [
-						{
-							"key": "Content-Type",
-							"value": "application/json",
-							"description": "",
-							"type": "text"
-						}
-					],
-					"cookie": [
-						{
-							"expires": "Invalid Date",
-							"domain": "",
-							"path": ""
-						}
-					],
-					"body": "{\r\n    \"token\": \"\"\r\n}"
-				}
-			]
+			"response": []
 		},
 		{
 			"name": "Delete Booking",
