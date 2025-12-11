@@ -1,0 +1,41 @@
+name: Newman Tests
+on: [push, pull_request]
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out your repository so the job can access the files
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Install Node on the runner
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18.x'  # or 20.x – both work fine for Newman
+
+      # Install the newman CLI and the HTML extra reporter
+      - name: Install newman
+        run: |
+          npm install -g newman
+          npm install -g newman-reporter-htmlextra
+
+      # Make directory to upload the test results
+      - name: Make directory for results
+        run: mkdir -p testResults
+
+      # Run the POSTMAN collection
+      - name: Run API tests
+        run: newman run "Restful Booker BVT.postman_collection.json" \
+          -e "Production.postman_environment.json" \
+          -r htmlextra \
+          --reporter-htmlextra-export testResults/htmlreport.html
+
+      # Upload the contents of testResults as a build artifact
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: RunReports
+          path: testResults
